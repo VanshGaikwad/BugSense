@@ -4,6 +4,7 @@ import os
 from dotenv import load_dotenv
 from langgraph.graph import StateGraph, END
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 load_dotenv()
@@ -92,6 +93,12 @@ class SimpleCodeReviewAgent:
 agent = SimpleCodeReviewAgent()
 app= FastAPI()
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins = ["https://localhost:3000"],
+    allow_methods=["*"],
+    allow_headers = ["*"],
+)
 @app.post("/review")
 def review_code(request: BugsenseRequest):
     initial_state={
